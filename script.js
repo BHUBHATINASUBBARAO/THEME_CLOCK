@@ -1,4 +1,4 @@
-
+  
 const hourElement = document.querySelector(".hour");
 const minuteElement = document.querySelector(".minute");
 const secondElement = document.querySelector(".second");
@@ -41,50 +41,35 @@ toggle.addEventListener("click", (e) => {
   }
 });
 
-// StackOverflow https://stackoverflow.com/questions/10756313/javascript-jquery-map-a-range-of-numbers-to-another-range-of-numbers
+// Maps a number from one range to another
 const scale = (num, in_min, in_max, out_min, out_max) => {
   return ((num - in_min) * (out_max - out_min)) / (in_max - in_min) + out_min;
 };
 
 const setTime = () => {
-  const time = new Date();
-  const date = time.getDate();
-  const month = time.getMonth();
-  const day = time.getDay();
-  const hours = time.getHours();
-  const hoursForClock = hours >= 13 ? hours % 12 : hours;
-  const minutes = time.getMinutes();
-  const seconds = time.getSeconds();
+  const now = new Date();
+  const date = now.getDate();
+  const month = now.getMonth();
+  const day = now.getDay();
+  const hours = now.getHours();
+  const minutes = now.getMinutes();
+  const seconds = now.getSeconds();
   const ampm = hours >= 12 ? "PM" : "AM";
+  const hoursForClock = hours % 12;
 
-  hourElement.style.transform = `translate(-50%, -100%) rotate(${scale(
-    hoursForClock,
-    0,
-    11,
-    0,
-    360
-  )}deg)`;
-  minuteElement.style.transform = `translate(-50%, -100%) rotate(${scale(
-    minutes,
-    0,
-    59,
-    0,
-    360
-  )}deg)`;
-  secondElement.style.transform = `translate(-50%, -100%) rotate(${scale(
-    seconds,
-    0,
-    59,
-    0,
-    360
-  )}deg)`;
+  // Fix: Use correct ranges for minute and second hands, and smooth hour hand
+  const hourDegrees = scale(hoursForClock + minutes / 60, 0, 12, 0, 360);
+  const minuteDegrees = scale(minutes + seconds / 60, 0, 60, 0, 360);
+  const secondDegrees = scale(seconds, 0, 60, 0, 360);
 
-  timeElement.innerHTML = `${hoursForClock}:${
+  hourElement.style.transform = `translate(-50%, -100%) rotate(${hourDegrees}deg)`;
+  minuteElement.style.transform = `translate(-50%, -100%) rotate(${minuteDegrees}deg)`;
+  secondElement.style.transform = `translate(-50%, -100%) rotate(${secondDegrees}deg)`;
+
+  timeElement.innerHTML = `${hoursForClock === 0 ? 12 : hoursForClock}:${
     minutes < 10 ? `0${minutes}` : minutes
   } ${ampm}`;
   dateElement.innerHTML = `${days[day]}, ${months[month]} <span class="circle">${date}</span>`;
 };
-
 setTime();
-
 setInterval(setTime, 1000);
