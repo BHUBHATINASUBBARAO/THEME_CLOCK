@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css?family=Heebo:300&display=swap");
+ @import url("https://fonts.googleapis.com/css?family=Heebo:300&display=swap");
 
 * {
   box-sizing: border-box;
@@ -58,19 +58,36 @@ body {
   width: 200px;
   height: 200px;
 }
-
+/* ...existing code... */
 .needle {
-  background-color: var(--primary-color);
   position: absolute;
-  top: 50%;
   left: 50%;
-  height: 65px;
-  width: 3px;
+  top: 50%;
+  width: 4px; /* or your width */
+  height: 40%; /* or your height */
+  background: #333; /* or your color */
   transform-origin: bottom center;
-  transition: all 0.5s ease-in;
+  /* Remove any scaleX(-1) or negative rotate */
+}
+/* ...existing code... */
+.needle.hour {
+  height: 60px; /* shorter for hour hand */
+  background: #333;
+  transform: translate(-50%, -100%) rotate(0deg);
 }
 
-.needle.hour {
+.needle.minute {
+  height: 90px; /* longer for minute hand */
+  background: #333;
+  transform: translate(-50%, -100%) rotate(0deg);
+}
+
+.needle.second {
+  height: 100px; /* longest for second hand */
+  background: #e74c3c;
+  transform: translate(-50%, -100%) rotate(0deg);
+}
+/*.needle.hour {
   transform: translate(-50%, -100%) rotate(0deg);
 }
 
@@ -83,7 +100,7 @@ body {
   background-color: #e74c3c;
   transform: translate(-50%, -100%) rotate(0deg);
   height: 100px;
-}
+}*/
 
 .center-point {
   background-color: #e74c3c;
@@ -132,3 +149,4 @@ body {
   line-height: 18px;
   transition: all 0.5s ease-in;
 }
+ 
